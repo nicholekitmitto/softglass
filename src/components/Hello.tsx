@@ -1,4 +1,4 @@
-import { Center, Text3D } from "@react-three/drei"
+import { Center, MeshTransmissionMaterial, Text3D } from "@react-three/drei"
 
 export const Hello = () => {
     const textOptions = {
@@ -13,11 +13,20 @@ export const Hello = () => {
         lineHeight: 1,
     }
 
+    const materialProps = {
+        thickness: 0.2,
+        roughness: 0,
+        transmission: 1,
+        ior: 1.2,
+        chromaticAberration: 0.02,
+        backside: true,
+    }
+
     return (
         <Center>
             <Text3D font="/fonts/Liquid_Unflow_Regular.json" {...textOptions}>
                 hello
-                <meshNormalMaterial />
+                <MeshTransmissionMaterial {...materialProps} />
             </Text3D>
         </Center>
     )
